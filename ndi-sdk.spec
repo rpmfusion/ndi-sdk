@@ -3,7 +3,7 @@
 
 Name:           ndi-sdk
 Version:        6.3.2.1
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        NewTek NDI SDK
 
 License:        Proprietary
@@ -120,6 +120,9 @@ sed -i -e 's|@LIBDIR@|%{_libdir}|' \
 
 
 %changelog
+* Sun Aug 02 2026 RPM Fusion Release Engineering <leigh123linux@rpmfusion.org> - 6.3.2.1-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
+
 * Wed May 27 2026 Nicolas Chauvet <kwizart@gmail.com> - 6.3.2.1-1
 - Update to 6.3.2.1
 
