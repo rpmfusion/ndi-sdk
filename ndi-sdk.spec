@@ -1,15 +1,19 @@
 %global debug_package %{nil}
 %global __strip /bin/true
+%global _local_file_attrs ndi_sdk
+%global __ndi_sdk_requires %{SOURCE2}
+%global __ndi_sdk_path %{_libdir}/libndi\\.so(\\.[0-9]+){2,}
 
 Name:           ndi-sdk
 Version:        6.3.2.1
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        NewTek NDI SDK
 
 License:        Proprietary
 URL:            https://ndi.tv/sdk
 Source0:        https://downloads.ndi.tv/SDK/NDI_SDK_Linux/Install_NDI_SDK_v6_Linux.tar.gz
 Source1:        ndi.pc.in
+Source2:        get-ndi-ffmpeg-requires.sh
 
 ExclusiveArch: i686 x86_64 armv7hl aarch64
 
@@ -120,6 +124,9 @@ sed -i -e 's|@LIBDIR@|%{_libdir}|' \
 
 
 %changelog
+* Thu Aug 20 2026 Felix Kaechele <felix@kaechele.ca> - 6.3.2.1-3
+- generate the requires for the dlopened ffmpeg libs using a script
+
 * Sun Aug 02 2026 RPM Fusion Release Engineering <leigh123linux@rpmfusion.org> - 6.3.2.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_45_Mass_Rebuild
 
